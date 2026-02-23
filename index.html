@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crestron</title>
+    <link rel="icon" href="/favicon.png" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'>
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css'>
+    <link rel="stylesheet" href="./src/assets/styles/style.css" class="css">
+</head>
+<body>
+  <section id="idle" class="idle">
+    <div class="idle-content">
+        <div class="clock">
+            <span id="clock-time">12:34</span>
+            <span id="clock-date">Wed, 14 Jan 2026</span>
+        </div>
+        <div class="ambient"></div>
+    </div>
+  </section>
+  <div id="overlay" class="overlay hidden"></div>
+
+  <main id="home" class="home hidden">
+    <header class="home-header">
+      <div class="logo" id="logo" role="button" aria-label="Long press to open Settings" title="Long press to open Settings">
+        <img src="./src/assets/icons/ch5-logo-light.svg" alt="Crestron" class="logo-img">
+      </div>
+      <div class="home-actions">
+        <button id="openSceneHub" class="ghost">Scenes</button>
+        <button id="refreshState" class="ghost">Refresh</button>
+      </div>
+    </header>
+    <div class="home-title">
+      <h3>Rooms: </h3>
+    </div>
+
+    <section id="roomList" class="room-list">
+    </section>
+  </main>
+
+  <section id="roomView" class="room-view hidden">
+    <header class="room-view-header">
+      <button id="roomBack" class="icon-btn" aria-label="Back"><i class='bx bx-x'></i></button>
+      <h2 id="roomTitle">Room</h2>
+      <button class="link-btn ghost" id="openAudioSwitcher">Switch Rooms</button>
+    </header>
+    <div class="room-view-content">
+      <div id="infoCard" class="big-card info-card"></div>
+      <div id="musicCard" class="big-card music-card">
+        <div class="album-cover">
+          <div class="swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+            <img
+              src="./src/assets/images/image1.png" />
+            <div class="overlay">
+              <a
+                href="https://www.youtube.com/watch?v=aatr_2MstrI&ab_channel=CleanBandit"
+                target="_blank"
+                ><ion-icon name="logo-youtube"></ion-icon
+              ></a>
+            </div>
+              </div>
+          <div class="swiper-slide">
+            <img
+              src="./src/assets/images/image2.png" />
+            <div class="overlay">
+              <a
+                href="https://www.youtube.com/watch?v=qEnfeG8uBRY&ab_channel=AliciaKeys-Topic"
+                target="_blank"
+                ><ion-icon name="logo-youtube"></ion-icon
+              ></a>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img
+              src="./src/assets/images/image3.png" />
+            <div class="overlay">
+              <a
+                href="https://www.youtube.com/watch?v=h5oHhGlWKf0&ab_channel=MuzikPlay"
+                target="_blank"
+                ><ion-icon name="logo-youtube"></ion-icon
+              ></a>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img
+              src="./src/assets/images/image4.png" />
+            <div class="overlay">
+              <a
+                href="https://www.youtube.com/watch?v=a5uQMwRMHcs&ab_channel=DaftPunkVEVO"
+                target="_blank"
+                ><ion-icon name="logo-youtube"></ion-icon
+              ></a>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img
+              src="./src/assets/images/image5.png" />
+            <div class="overlay">
+              <a
+                href="https://www.youtube.com/watch?v=H5v3kku4y6Q&ab_channel=HarryStylesVEVO"
+                target="_blank"
+                ><ion-icon name="logo-youtube"></ion-icon
+              ></a>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img
+              src="./src/assets/images/image6.png" />
+            <div class="overlay">
+              <a
+                href="https://www.youtube.com/watch?v=9HDEHj2yzew&ab_channel=DuaLipa"
+                target="_blank"
+                ><ion-icon name="logo-youtube"></ion-icon
+              ></a>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img
+              src="./src/assets/images/image7.png" />
+            <div class="overlay">
+              <a
+                href="https://www.youtube.com/watch?v=tCXGJQYZ9JA&ab_channel=TaylorSwiftVEVO"
+                target="_blank"
+                ><ion-icon name="logo-youtube"></ion-icon
+              ></a>
+            </div>
+          </div>
+            </div>
+          </div>
+        </div>
+        <div class="music-player">
+      <h1>Title</h1>
+      <p>Song Name</p>
+
+      <audio id="song">
+        <source src="./src/assets/songs/Song1.mp3" type="audio/mpeg" />
+      </audio>
+
+      <input type="range" value="0" id="progress" />
+
+      <div class="controls">
+        <button class="backward">
+          <i class="fa-solid fa-backward"></i>
+        </button>
+        <button class="play-pause-btn">
+          <i class="fa-solid fa-play" id="controlIcon"></i>
+        </button>
+        <button class="forward">
+          <i class="fa-solid fa-forward"></i>
+        </button>
+      </div>
+    </div>
+      </div>
+      <div id="lightingCard" class="big-card">
+        <div class="big-card-header">
+          <h3>Lighting</h3>
+          <div class="scenes" id="roomScenes"></div>
+        </div>
+      
+        <div class="lighting-ui">
+          <div class="brightness">
+            <div class="horizontal-slider" id="brightnessSlider" aria-label="Brightness">
+              <div id="brightnessFill" class="horizontal-fill brightness-fill" style="width: 60%;"></div>
+            </div>
+            <div class="slider-label">Brightness</div>
+          </div>
+
+          <div class="temperature">
+            <div class="horizontal-slider" id="tempSlider" aria-label="Warm to cool">
+              <div id="tempFill" class="horizontal-fill temperature-fill" style="width: 50%;"></div>
+            </div>
+            <div class="slider-label">Warm ↔ Cool</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="reserveModal" class="reserve-modal hidden" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">
+  <div class="reserve-dialog">
+    <div class="reserve-header">
+      <h3 id="reserveTitle">Reserve this room</h3>
+      <button id="reserveCloseBtn" class="icon-btn" aria-label="Close">&times;</button>
+    </div>
+
+    <form id="reserveForm" novalidate>
+      <div class="form-row">
+        <label for="resvTitle">Title <span class="req">*</span></label>
+        <input type="text" id="resvTitle" name="title" placeholder="e.g., Design Review" required />
+        <p class="hint">Keep it short and clear.</p>
+      </div>
+
+      <div class="form-row two-col">
+        <div>
+          <label for="resvDate">Date <span class="req">*</span></label>
+          <input type="date" id="resvDate" name="date" required />
+        </div>
+        <div>
+          <label for="resvStart">Start Time <span class="req">*</span></label>
+          <input type="time" id="resvStart" name="start" required />
+        </div>
+        <div>
+          <label for="resvEnd">End Time <span class="req">*</span></label>
+          <input type="time" id="resvEnd" name="end" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="resvOwner">Owner <span class="req">*</span></label>
+        <input type="text" id="resvOwner" name="owner" placeholder="Your name" required />
+      </div>
+
+      <div class="form-row">
+        <label for="resvParticipants">Participants (comma separated)</label>
+        <input type="text" id="resvParticipants" name="participants" placeholder="e.g., Alice, Bob, Carol" />
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="reserveCancelBtn" class="btn ghost">Cancel</button>
+        <button type="submit" class="btn primary">Reserve</button>
+      </div>
+
+      <div id="reserveError" class="form-error" role="alert" aria-live="assertive"></div>
+    </form>
+  </div>
+</div>
+  </section>
+
+  <section id="audioSwitcher" class="sheet hidden">
+    <header class="sheet-header">
+      <h3>Room Audio Switcher</h3>
+      <button id="closeAudioSwitcher" class="icon-btn">✖️</button>
+    </header>
+    <div class="sheet-content" id="audioRooms">
+    </div>
+    <footer class="sheet-footer">
+      <button id="audioDone" class="primary">Done</button>
+    </footer>
+  </section>
+
+  <section id="sceneHub" class="sheet hidden">
+    <header class="sheet-header">
+      <h3>Moments</h3>
+      <button id="closeSceneHub" class="icon-btn">✖️</button>
+    </header>
+    <div class="scene-grid" id="sceneGrid">
+    </div>
+  </section>
+
+  <div id="quickStrip" class="quick-strip hidden">
+    <button id="masterVolumeDown" class="ghost">🔉</button>
+    <button id="masterVolumeUp" class="ghost">🔊</button>
+    <button id="lightsOffAll" class="ghost">💡 OFF</button>
+    <button id="muteAll" class="ghost">🔇 Mute All</button>
+    <button id="sleepScene" class="ghost">😴 Sleep</button>
+  </div>
+
+  <div id="notificationArea" class="notification-area"></div>
+
+  <div id="guestBanner" class="guest-banner hidden">
+    Guest Mode: Music & Lights only. Volume capped. No scene editing.
+  </div>
+
+  <section id="settingsPanel" class="sheet hidden">
+    <header class="sheet-header">
+      <h3>Settings</h3>
+      <button id="closeSettings" class="icon-btn">✖️</button>
+    </header>
+    <div class="sheet-content">
+      <div class="setting-row">
+        <label>Panel Brightness</label>
+        <input id="panelBrightness" type="range" min="20" max="100" value="80" />
+      </div>
+      <div class="setting-row">
+        <label>Theme</label>
+        <select id="themeSelect">
+          <option value="dark" selected>Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label>Guest Mode</label>
+        <input id="guestToggle" type="checkbox" />
+      </div>
+      <div class="setting-row">
+        <button id="gestureGuide" class="ghost">Gesture Guide</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="sceneActivation" class="scene-activation hidden">
+    <div class="scene-activation-content">
+      <h3 id="sceneActivationName">Scene: Relax</h3>
+      <div class="soft-anim"></div>
+    </div>
+  </div>
+</body>
+<script src='https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js'></script>
+<script type="module" src='https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js'></script>
+<script nomodule src='https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js'></script>
+<script type="module" src="/src/index.ts"></script>
+</html>
